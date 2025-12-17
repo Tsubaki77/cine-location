@@ -17,7 +17,7 @@ class RentalController extends AbstractController
 
         $this->addFlash('success', 'Félicitations ! Vous avez loué le film : ' . $movie->getTitle());
 
-        // 3. On redirige vers la liste des films
+        // Redirection vers la liste
         return $this->redirectToRoute('app_movie_index');
     }
 }
