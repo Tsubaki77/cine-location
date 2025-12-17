@@ -1,0 +1,69 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catalogue{% endblock %}
+
+{% block body %}
+<div class="d-flex justify-content-between align-items-center mb-5">
+    <h2 class="fw-bold">Films à la une</h2>
+
+    <form action="{{ path('app_movie_index') }}" method="get" class="d-flex">
+        <input class="form-control bg-dark text-white border-secondary me-2" type="search" name="q" placeholder="Titres, genres..." value="{{ searchTerm|default('') }}">
+        <button class="btn btn-outline-light" type="submit">Rechercher</button>
+    </form>
+</div>
+
+<div class="row">
+    {% for movie in movies %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 border-0 bg-dark text-white movie-card position-relative" style="overflow: hidden;">
+
+                <img src="{{ movie.poster ? movie.poster : 'https://placehold.co/400x600/333/FFF?text=No+Image' }}" 
+                     class="card-img-top" 
+                     alt="{{ movie.title }}" 
+                     style="height: 450px; object-fit: cover;">
+
+                <div class="card-body">
+                    <h5 class="card-title">{{ movie.title }}</h5>
+                    <p class="text-danger fw-bold">{{ movie.price }} € / 48h</p>
+                </div>
+
+                <div class="movie-overlay d-flex flex-column justify-content-center align-items-center text-center p-4">
+                    <h4 class="fw-bold mb-3">{{ movie.title }}</h4>
+                    <p class="small mb-4">{{ movie.description|slice(0, 120) }}...</p>
+
+                    <div>
+                       {% if is_granted('ROLE_ADMIN') %}
+                        <a href="{{ path('app_movie_edit', {'id': movie.id}) }}" class="btn btn-outline-light btn-sm mb-2 w-100">
+                            Éditer (Admin)
+                        </a>
+                        {% endif %}
+
+                        <a href="{{ path('app_movie_show', {'id': movie.id}) }}" class="btn btn-netflix w-100 fw-bold">
+                            Voir
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="text-center mt-5">
+            <h3 class="text-secondary">Aucun film trouvé pour cette recherche.</h3>
+        </div>
+    {% endfor %}
+</div>
+
+<style>
+    /* CSS Spécifique à cette page pour l'effet de survol */
+    .movie-overlay {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(20, 20, 20, 0.95); /* Fond presque noir */
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+    .movie-card:hover .movie-overlay {
+        opacity: 1;
+    }
+</style>
+
+{% endblock %}

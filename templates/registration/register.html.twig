@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Register{% endblock %}
+
+{% block body %}
+    <h1 class="h3 mb-3 font-weight-normal">Inscrivez-vous !</h1>
+
+    {{ form_errors(registrationForm) }}
+
+    {{ form_start(registrationForm) }}
+        {{ form_row(registrationForm.username) }}
+        <br>
+        {{ form_row(registrationForm.email) }}
+        <br>
+    
+        {{ form_label(registrationForm.plainPassword, 'Mot de passe', {'label_attr': {'class': 'form-label text-white'}}) }}
+        
+        <div class="input-group mb-3">
+            
+            {{ form_widget(registrationForm.plainPassword, {
+                'attr': {
+                    'class': 'form-control bg-secondary text-white border-0'
+                }
+            }) }}
+            
+            {# 
+            #}
+            <button class="btn btn-outline-secondary" type="button" 
+                    onclick="togglePassword('{{ registrationForm.plainPassword.vars.id }}', this)">
+                <span>👁️</span>
+            </button>
+        </div>
+        
+        {{ form_errors(registrationForm.plainPassword) }}
+        
+        {{ form_row(registrationForm.agreeTerms) }}
+        <br>
+        
+        <button type="submit" class="btn btn-lg btn-netflix w-100">S'inscrire</button>
+    {{ form_end(registrationForm) }}
+{% endblock %}

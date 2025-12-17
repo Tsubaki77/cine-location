@@ -1,0 +1,70 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block body %}
+<div class="mt-5">
+
+    <h1 class="h3 mb-3 font-weight-normal">Bon retour parmi nous</h1>
+
+    <form method="post">
+        
+        {# Gestion des erreurs #}
+        {% if error %}
+            <div class="alert alert-danger" role="alert">
+                {{ error.messageKey|trans(error.messageData, 'security') }}
+            </div>
+        {% endif %}
+
+        {# Message si déjà connecté #}
+        {% if app.user %}
+            <div class="mb-3 text-white">
+                Vous êtes connecté en tant que <span class="fw-bold">{{ app.user.userIdentifier }}</span>, 
+                <a href="{{ path('app_logout') }}" class="text-danger">Déconnexion</a>
+            </div>
+        {% endif %}
+
+        <div class="mb-3">
+            <label for="email" class="form-label text-white">Email</label>
+            <input type="email" 
+                   value="{{ last_username }}" 
+                   name="email" 
+                   id="email" 
+                   class="form-control bg-secondary text-white border-0" 
+                   autocomplete="email" 
+                   placeholder="exemple@email.com" 
+                   required autofocus>
+        </div>
+
+        <div class="mb-3">
+            <label for="inputPassword" class="form-label text-white">Mot de passe</label>
+            
+            <div class="input-group">
+                <input type="password" 
+                       name="password" 
+                       id="inputPassword" 
+                       class="form-control bg-secondary text-white border-0" 
+                       autocomplete="current-password" 
+                       required>
+                
+                <button class="btn btn-outline-secondary" 
+                        type="button" 
+                        onclick="togglePassword('inputPassword', this)">
+                    <span>👁️</span>
+                </button>
+            </div>
+        </div>
+
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+        <button class="btn btn-netflix w-100 py-2 fw-bold mt-4" type="submit">
+            Se connecter
+        </button>
+        
+        <div class="mt-3">
+            <a href="{{ path('app_register') }}" class="text-white-50 small">Nouveau ici ? Inscrivez-vous.</a>
+        </div>
+    </form>
+
+</div>
+{% endblock %}

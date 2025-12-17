@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ movie.title }}{% endblock %}
+
+{% block body %}
+<div class="container mt-5 mb-5">
+    
+    <a href="{{ path('app_movie_index') }}" class="btn btn-netflix-secondary mb-4">
+        &larr; Retour à la liste
+    </a>
+
+    <div class="row">
+        
+        <div class="col-md-4">
+            <div class="card bg-dark border-0 shadow-lg sticky-top overflow-hidden" style="top: 20px; height: 500px;">
+                <img src="{{ movie.poster }}" 
+                     alt="{{ movie.title }}" 
+                     class="img-fluid" 
+                     style="height: 100%; width: 100%; object-fit: cover; object-position: center;">
+            </div>
+        </div>
+
+        <div class="col-md-8 text-white">
+            
+            <h1 class="display-4 fw-bold mb-3">{{ movie.title }}</h1>
+            
+            <h3 class="text-danger fw-bold mb-4">
+                {{ movie.price }} € <span class="fs-6 text-muted">/ location</span>
+            </h3>
+
+            <div class="mb-5">
+                <h5 class="text-white border-bottom border-secondary pb-2 mb-3">Synopsis</h5>
+                <p class="text-white-50 lead" style="font-size: 1.1rem; line-height: 1.6;">
+                    {{ movie.description }}
+                </p>
+            </div>
+
+            <div class="d-flex gap-3 mt-5">
+                
+                {% if app.user %}
+                    <a href="{{ path('app_rental_new', {'id': movie.id}) }}" class="btn btn-netflix btn-lg px-5 fw-bold shadow">
+                        Louer ce film
+                    </a>
+                {% else %}
+                    <button type="button" class="btn btn-netflix btn-lg px-5 fw-bold shadow" data-bs-toggle="modal" data-bs-target="#loginModal">
+                        Louer ce film
+                    </button>
+                {% endif %}
+
+                <button class="btn btn-outline-light btn-lg px-4">
+                    + Ma Liste
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock %}
